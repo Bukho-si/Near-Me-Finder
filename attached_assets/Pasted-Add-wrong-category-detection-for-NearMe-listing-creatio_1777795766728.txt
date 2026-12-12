@@ -1,0 +1,119 @@
+Add wrong-category detection for NearMe listing creation.
+
+Goal:
+Help users post in the correct vertical/category and reduce admin cleanup.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+1. Add a category suggestion system
+
+When a user types a listing title or description on the create listing form, analyze the text and compare it to the selected vertical/category.
+
+Use simple keyword-based rules first.
+
+Detect likely verticals:
+- SERVICES
+- SHOPS_DEALS
+- RESTAURANTS
+- PROPERTY
+- PERSONAL
+- JOBS
+- EVENTS
+- SPORTS_ACTIVITIES
+
+2. Keyword examples
+
+PROPERTY:
+room, apartment, flat, house, rent, rental, bedroom, deposit, furnished, landlord, tenant
+
+JOBS:
+job, hiring, vacancy, salary, CV, apply, shift, full-time, part-time, learnership, internship
+
+EVENTS:
+event, ticket, concert, comedy, market, festival, venue, starts, lineup, performance
+
+SHOPS_DEALS:
+selling, for sale, used, new, second-hand, phone, laptop, charger, stock, available, item
+
+SERVICES:
+repair, clean, cleaning, paint, painter, plumber, electrician, tutor, mechanic, quote, installation
+
+RESTAURANTS:
+restaurant, food, menu, takeaway, delivery, kota, shisanyama, coffee, pizza, burger
+
+PERSONAL:
+looking for, plus-one, friend, date, coffee, companion, travel buddy, gym partner, new in town
+
+SPORTS_ACTIVITIES:
+soccer, running, gym, hiking, cycling, yoga, boxing, netball, club, training, fitness
+
+3. Create a helper function
+
+Create a reusable function:
+detectListingCategory({ title, description, selectedVertical })
+
+Return:
+- predictedVertical
+- confidence
+- matchedKeywords
+- suggestionMessage
+
+4. UI behavior on create listing form
+
+If predictedVertical differs from selectedVertical:
+- Show a warning card:
+  “This looks like a [Predicted Vertical] listing.”
+  “You selected [Selected Vertical].”
+  “Move to [Predicted Vertical]?”
+- Add buttons:
+  - Move listing
+  - Keep current category
+
+If confidence is high:
+- Require the user to confirm before submitting.
+
+5. Backend validation
+
+On POST /listings:
+- Run the same detection server-side
+- If mismatch confidence is high and user did not confirm override:
+  return a 400 response with suggestion
+- If user confirms override:
+  allow post but save:
+  needsCategoryReview = true
+  suggestedVertical = predictedVertical
+
+6. Database
+
+Add optional fields to Listing:
+- needsCategoryReview boolean default false
+- suggestedVertical nullable
+- categoryReviewReason nullable
+
+7. Admin
+
+In admin dashboard:
+- Show a “Category review” badge for flagged listings
+- Add filters:
+  - Needs category review
+- Admin actions:
+  - Keep as posted
+  - Move to suggested vertical/category
+  - Reject
+
+8. Reports
+
+Add report reason:
+- Wrong category
+
+9. QA
+
+Test:
+- “Room to rent in Tembisa” selected as Personal suggests Property
+- “Comedy night ticket” selected as Personal suggests Events
+- “Need a plumber” selected as Property suggests Services
+- “Part-time cashier” selected as Services suggests Jobs
+- User can move listing to suggested vertical
+- User can confirm override
+- Admin sees category review flags
+- TypeScript has 0 errors

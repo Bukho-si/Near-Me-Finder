@@ -1,0 +1,211 @@
+Build Admin Settings end to end for NearMe.
+
+Goal:
+Create a proper admin settings area where an ADMIN can manage platform configuration, verticals, categories, locations, listing rules, trust settings, and homepage content.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Requirements:
+
+1. Admin navigation
+Add an Admin Settings section inside the admin dashboard.
+
+Admin tabs should include:
+- Overview
+- Pending Listings
+- Categories
+- Users
+- Reports
+- Settings
+
+Only ADMIN users can access Settings.
+
+2. Settings page route
+Create:
+/admin/settings
+
+If the user is:
+- Logged out: show sign-in required
+- Not ADMIN: show access denied
+- ADMIN: show the settings dashboard
+
+3. Settings sections
+
+A. Platform Settings
+Fields:
+- Platform name: NearMe
+- Support email
+- Support WhatsApp number
+- Default country: South Africa
+- Default currency: ZAR
+- Default active vertical: Services
+- Maintenance mode toggle placeholder
+
+B. Vertical Settings
+Allow admin to view and manage verticals:
+- Services
+- Shops & Deals
+- Restaurants
+- Property
+- Personal
+- Jobs
+- Events
+- Learning
+- Community
+
+Each vertical should have:
+- Label
+- Slug
+- Status: Active, Coming Soon, Hidden
+- Sort order
+- Homepage visibility toggle
+- Browse visibility toggle
+
+Services and Shops & Deals should be Active.
+Restaurants, Property, Personal, Jobs, Events can remain Coming Soon unless already built.
+
+C. Category Settings
+Admin can:
+- View all categories
+- Filter by vertical
+- Add category
+- Edit category name, slug, icon, vertical, sort order
+- Enable/disable category
+- See listing count per category
+
+D. Location Settings
+Admin can manage supported locations:
+- Province
+- City
+- Suburb
+- Active/inactive
+- Sort order
+
+Seed important South African locations:
+- Gauteng: Johannesburg, Soweto, Pretoria, Tembisa, Midrand, Sandton, Roodepoort, Randburg, Centurion
+- Western Cape: Cape Town, Bellville, Khayelitsha, Mitchells Plain, Stellenbosch
+- KwaZulu-Natal: Durban, Umlazi, Pinetown, Pietermaritzburg, Umhlanga
+- Eastern Cape: Gqeberha, East London, Mthatha
+- Free State: Bloemfontein
+- Limpopo: Polokwane
+- Mpumalanga: Mbombela, Witbank
+- North West: Rustenburg, Mahikeng
+- Northern Cape: Kimberley
+
+E. Listing Rules
+Admin can configure:
+- New provider listings require admin approval: true
+- Admin listings auto-approve: true
+- Allow WhatsApp contact: true
+- Require location fields: true
+- Require category: true
+- Require description minimum length
+- Max images placeholder
+- Allow promoted badge placeholder
+
+F. Trust & Safety Settings
+Admin can configure:
+- Enable reports: true
+- Enable reviews: true
+- Enable verified badges: true
+- Auto-hide reported listing placeholder
+- Minimum rating display threshold placeholder
+
+G. Homepage Settings
+Admin can configure:
+- Hero headline
+- Hero subtext
+- Featured verticals
+- Popular service chips
+- Show “Popular services near you”
+- Show “Recently listed”
+- Show “Trusted providers”
+- Show “Deals around you”
+
+4. Backend/database
+Create database models or tables for settings where appropriate.
+
+Suggested models:
+PlatformSetting
+- id
+- key
+- value
+- type
+- updatedAt
+
+VerticalConfig
+- id
+- key
+- label
+- slug
+- status
+- sortOrder
+- showOnHome
+- showOnBrowse
+- createdAt
+- updatedAt
+
+Location
+- id
+- province
+- city
+- suburb
+- isActive
+- sortOrder
+- createdAt
+- updatedAt
+
+Update Category model if needed:
+- isActive
+- sortOrder
+
+5. API routes
+Add admin-only API endpoints:
+- GET /api/admin/settings
+- PUT /api/admin/settings
+- GET /api/admin/verticals
+- POST /api/admin/verticals
+- PATCH /api/admin/verticals/:id
+- GET /api/admin/categories
+- POST /api/admin/categories
+- PATCH /api/admin/categories/:id
+- GET /api/admin/locations
+- POST /api/admin/locations
+- PATCH /api/admin/locations/:id
+
+All admin settings routes must require ADMIN role.
+
+6. Frontend UI
+Build settings UI with clean admin panels:
+- Use tabs or sidebar sections
+- Use forms with validation
+- Use toggles for booleans
+- Use select menus for status
+- Use save buttons with success/error states
+- Use empty states where needed
+- Keep it mobile-friendly
+
+7. Integration
+Use settings where practical:
+- Homepage should use hero headline/subtext from settings if available
+- Vertical tabs should respect vertical status and visibility
+- Categories should hide inactive categories from public browse/home
+- Admin should still see inactive categories
+
+8. Seed data
+Seed default settings so the app works immediately:
+- NearMe platform settings
+- Vertical configs
+- Category sort orders
+- South African locations
+
+9. QA
+After building, test:
+- Admin can access /admin/settings
+- Provider/customer cannot access it
+- Logged-out user cannot access it
+- Admin can update platform text
+- Admin can enable/disable a category
+- Disabled category disappears from public browse/home
+- Admin can add a new location
+- TypeScript has 0 errors

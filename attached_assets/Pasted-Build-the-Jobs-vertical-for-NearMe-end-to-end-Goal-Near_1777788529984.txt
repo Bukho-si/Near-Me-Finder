@@ -1,0 +1,231 @@
+Build the Jobs vertical for NearMe end to end.
+
+Goal:
+NearMe Jobs helps people discover nearby local jobs, gigs, part-time work, domestic work, trade work, retail jobs, delivery work, and freelance opportunities across South Africa.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Add vertical:
+JOBS
+Label: Jobs
+Status: Active
+
+Jobs should sit alongside:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events
+
+Important positioning:
+- Jobs should focus on local work and opportunities nearby.
+- Keep it practical and safe.
+- Add report button and avoid scam-like wording.
+- Do not promise employment or guaranteed income.
+
+1. Jobs Browse Experience
+
+Create a jobs-specific browse layout when Jobs is selected.
+
+Route options:
+- /jobs
+- /browse?vertical=JOBS
+
+Jobs page should include:
+- Search input: “Search jobs, gigs, companies...”
+- Location input: “City or suburb”
+- Job type filters
+- Work mode filters
+- Salary/pay range filter placeholder
+- Experience filter placeholder
+- Category chips
+
+2. Job Categories
+
+Add categories:
+- Part-time
+- Full-time
+- Domestic Work
+- Cleaning Jobs
+- Retail
+- Restaurant & Hospitality
+- Delivery & Drivers
+- Trade Work
+- Construction
+- Security
+- Admin & Office
+- Sales
+- Freelance
+- Internships
+- Learnerships
+- Remote Work
+- Weekend Gigs
+- Once-off Gigs
+
+3. Job Listing Cards
+
+Job cards should feel like opportunity cards.
+
+Each card should show:
+- Company/employer/avatar placeholder
+- Job title
+- Category/job type
+- Company or poster name
+- Suburb + city
+- Pay/salary range if available
+- Work mode: On-site, Remote, Hybrid
+- Job type: Full-time, Part-time, Once-off, Contract, Internship, Learnership
+- Posted date
+- Verified employer badge if relevant
+- Promoted badge if relevant
+- Apply/contact button
+- Share button
+
+4. Job Detail Page
+
+Update listing detail page so job listings show job-specific fields:
+- Job title
+- Company/poster name
+- Location
+- Job type
+- Work mode
+- Salary/pay range
+- Experience required
+- Description
+- Responsibilities placeholder
+- Requirements placeholder
+- Contact/apply button
+- Report listing button
+- Safety note:
+  “Never pay upfront to apply for a job. Report suspicious listings.”
+
+5. Job Details Model
+
+Use existing JobDetails model if already present, or add it:
+
+JobDetails
+- id
+- listingId
+- jobType
+- salaryRange
+- remoteOrOnsite
+- experienceRequired
+- companyName optional
+- applicationMethod optional
+- closingDate optional
+
+6. Create Listing Form
+
+When vertical is Jobs, show job-specific fields:
+- Job title
+- Category
+- Company/poster name
+- Description
+- Province
+- City
+- Suburb
+- Job type:
+  - Full-time
+  - Part-time
+  - Contract
+  - Once-off gig
+  - Internship
+  - Learnership
+  - Weekend gig
+- Work mode:
+  - On-site
+  - Remote
+  - Hybrid
+- Salary/pay range optional
+- Experience required optional
+- Closing date optional
+- WhatsApp/contact number
+- Safety confirmation checkbox:
+  “I confirm this job post does not require applicants to pay upfront fees.”
+
+Require the safety checkbox before submission.
+
+7. Homepage
+
+Add Jobs as an active vertical tab.
+
+When Jobs is selected on the homepage:
+- Show job-specific copy:
+  “Find work near you”
+  “Discover local jobs, gigs, part-time work, trade work, and freelance opportunities nearby.”
+- Show quick chips:
+  Part-time, Domestic Work, Retail, Delivery, Trade Work, Weekend Gigs
+- Add section:
+  “Jobs near you”
+- Show 6 job cards
+
+Keep Services as the default homepage vertical.
+
+8. Seed South African Job Listings
+
+Add realistic, safe demo job listings:
+- Part-time cashier in Soweto
+- Domestic worker needed in Sandton
+- Delivery driver in Midrand
+- Weekend waiter in Durban
+- Security guard in Pretoria
+- Junior admin assistant in Johannesburg CBD
+- Hair salon assistant in Tembisa
+- Construction helper in Gqeberha
+- Freelance photographer in Cape Town
+- Tutor needed in Polokwane
+- Retail assistant in Rosebank
+- Once-off moving helper in Randburg
+- Restaurant kitchen assistant in Umlazi
+- Learnership in Bloemfontein
+- Remote social media assistant in South Africa
+
+Use realistic:
+- Pay ranges in ZAR
+- WhatsApp/contact numbers
+- Mix of verified and promoted employers
+- South African cities/suburbs
+- Safe, practical descriptions
+
+9. Admin
+
+Jobs should appear in:
+- Admin listings
+- Admin categories
+- Admin settings if vertical settings exist
+- Pending approval flow
+- Category counts
+- Reports queue
+
+10. Provider Dashboard
+
+Employers/posters should be able to:
+- Create job listings
+- View job listing status
+- See views/clicks if analytics exists
+- Share job posts
+- Edit job listings if editing is already supported
+
+11. Moderation/Safety
+
+Add extra safety controls for Jobs:
+- Job posts from normal users should start as PENDING unless admin-created
+- Require safety confirmation checkbox before submission
+- Add job safety note on listing detail page
+- Report button should be visible
+- Avoid scam-like language
+
+12. Mobile
+
+Make Jobs mobile-first:
+- Search stacked on mobile
+- Category chips horizontally scrollable
+- Job cards clean and scannable
+- No layout overflow
+
+13. QA
+
+After building, test:
+- /jobs loads
+- Jobs vertical appears in nav/home/browse
+- Jobs filters work
+- Job detail page works
+- Job listing creation requires safety checkbox
+- Admin can see job listings
+- TypeScript has 0 errors

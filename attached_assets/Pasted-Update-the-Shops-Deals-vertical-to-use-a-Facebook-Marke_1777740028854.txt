@@ -1,0 +1,72 @@
+Update the Shops & Deals vertical to use a Facebook Marketplace-inspired layout, but keep it original and branded as NearMe.
+
+Do not copy Facebook branding, colors, text, or icons exactly. Use the marketplace layout pattern only.
+
+When the user selects “Shops & Deals” on Browse, show a different layout from Services.
+
+Desktop layout:
+1. Left sidebar:
+- Search Shops & Deals input
+- Create new listing button
+- Location section showing current city/suburb and radius placeholder
+- Category list:
+  - Phone Repairs
+  - Laptop Repairs
+  - Phone Accessories
+  - Electronics
+  - Second-hand Phones
+  - Second-hand Furniture
+  - Appliances
+  - Clothing & Sneakers
+  - Beauty Supplies
+  - Spaza & Convenience
+  - Local Market Sellers
+  - Other Deals
+- Filters:
+  - Condition: New, Used, Refurbished, Service
+  - Price range
+  - Promoted
+  - Verified seller
+
+2. Main content:
+- Title: “Shops & Deals near you”
+- Location text: “Showing results near [city/suburb]”
+- Product/deal grid with 4 columns on desktop, 2 on tablet, 1 on mobile
+- Cards should be image-first, not text-heavy
+
+3. Shops & Deals card design:
+Each card should show:
+- Large square image placeholder
+- Price first: e.g. “R350”
+- Title
+- Suburb + city
+- Condition badge
+- Verified/promoted badge if relevant
+- WhatsApp/contact action on hover or as a small button
+
+4. Mobile layout:
+- Hide the left sidebar
+- Show search and category filters as horizontal chips/dropdowns
+- Keep product grid clean and scrollable
+- Make Create new listing easy to access
+
+5. Create listing:
+- When user creates a Shops & Deals listing, use item-style fields:
+  - title
+  - category
+  - seller/shop name
+  - description
+  - price
+  - condition
+  - province
+  - city
+  - suburb
+  - WhatsApp number
+  - image placeholder
+
+6. Homepage:
+- Add a section called “Deals around you”
+- Show Shops & Deals listings as small product cards with price, title, and location
+- Keep Services as the default vertical
+
+7. Do not mention escrow, payments, deposits, or dispute resolution.

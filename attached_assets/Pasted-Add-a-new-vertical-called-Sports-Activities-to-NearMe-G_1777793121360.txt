@@ -1,0 +1,207 @@
+Add a new vertical called Sports & Activities to NearMe.
+
+Goal:
+Sports & Activities helps people discover nearby sports, fitness activities, outdoor activities, hobby groups, clubs, classes, and active social things to do.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Add vertical:
+SPORTS_ACTIVITIES
+Label: Sports & Activities
+Status: Active
+
+Sports & Activities should sit alongside:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events, Sports & Activities
+
+Positioning:
+- Sports & Activities = recurring or active things to do nearby
+- Events = dated public events
+- Personal = looking for a person/companion
+- Services = paid service providers
+
+1. Sports & Activities Browse Experience
+
+Create:
+/activities
+or
+/sports-activities
+
+Page should include:
+- Search input: “Search sports, clubs, activities...”
+- Location input: “City or suburb”
+- Category filters
+- Activity type filters
+- Skill level filter
+- Free/paid filter
+- Indoor/outdoor filter
+- Group/solo filter
+- Day/time placeholder
+
+2. Categories
+
+Add categories:
+- Soccer
+- Running
+- Gym & Fitness
+- Hiking
+- Cycling
+- Yoga
+- Boxing
+- Martial Arts
+- Dance
+- Swimming
+- Tennis
+- Basketball
+- Netball
+- Cricket
+- Golf
+- Outdoor Adventures
+- Walking Groups
+- Kids Activities
+- Fitness Classes
+- Social Clubs
+- Hobby Groups
+- Other Activities
+
+3. Activity Details Model
+
+Add:
+
+ActivityDetails
+- id
+- listingId
+- activityType
+- skillLevel
+- schedule
+- freeOrPaid
+- indoorOutdoor
+- groupOrSolo
+- equipmentNeeded optional
+- organizerName optional
+- contactMethod optional
+
+4. Activity Cards
+
+Cards should show:
+- Image/activity placeholder
+- Activity title
+- Category
+- Organizer/club name
+- Suburb + city
+- Schedule
+- Skill level: Beginner, Intermediate, Advanced, All levels
+- Free/Paid badge
+- Indoor/Outdoor badge
+- Group/Solo badge
+- Verified/promoted badge if relevant
+- WhatsApp/contact button
+- Share button
+
+5. Activity Detail Page
+
+Show:
+- Activity title
+- Category
+- Organizer/club
+- Location
+- Schedule
+- Skill level
+- Free or paid
+- Indoor/outdoor
+- Group/solo
+- Equipment needed
+- Description
+- WhatsApp/contact button
+- Report listing button
+
+6. Create Listing Form
+
+When vertical is Sports & Activities, show:
+- Activity title
+- Category
+- Organizer/club name
+- Description
+- Province
+- City
+- Suburb
+- Schedule
+- Skill level:
+  - Beginner
+  - Intermediate
+  - Advanced
+  - All levels
+- Free or paid
+- Indoor or outdoor
+- Group or solo
+- Equipment needed optional
+- WhatsApp/contact number
+
+7. Homepage
+
+Add Sports & Activities as an active vertical tab.
+
+When selected:
+- Hero copy:
+  “Find sports and activities near you”
+  “Discover soccer games, running clubs, gym groups, hiking, fitness classes, hobbies, and activities nearby.”
+- Quick chips:
+  Soccer, Running, Gym, Hiking, Cycling, Yoga
+- Section:
+  “Activities near you”
+- Show 6 activity cards
+
+8. Seed Demo Listings
+
+Add realistic South African activities:
+- Sunday soccer game in Soweto
+- Running club in Sandton
+- Hiking group in Cape Town
+- Gym bootcamp in Midrand
+- Yoga class in Rosebank
+- Boxing training in Pretoria
+- Cycling group in Durban
+- Netball practice in Tembisa
+- Basketball pickup game in Johannesburg CBD
+- Dance class in Braamfontein
+- Kids swimming lessons in Centurion
+- Golf social group in Polokwane
+- Walking group in Gqeberha
+- Martial arts class in Randburg
+- Outdoor adventure group in Mpumalanga
+
+9. Migration from Personal/Events
+
+Audit existing Personal and Events categories:
+- Move Gym & Sport Partners out of Personal if it is activity discovery.
+- Keep “looking for a gym partner” in Personal.
+- Move general sports groups/classes to Sports & Activities.
+- Keep public sports tournaments/events in Events if tied to a specific event date.
+
+10. Expiry/Freshness
+
+Sports & Activities should not expire like Personal.
+Use freshness confirmation:
+- Require refresh every 60 days
+- If not refreshed, mark NEEDS_REFRESH
+- Hide NEEDS_REFRESH from public browse
+
+11. Admin
+
+Sports & Activities should appear in:
+- Admin listings
+- Admin categories
+- Admin settings
+- Pending approvals
+- Needs refresh tab
+- Reports queue
+
+12. QA
+
+After building, test:
+- /activities or /sports-activities loads
+- Vertical appears in nav/home/browse
+- Activity filters work
+- Activity detail page works
+- Activity listing creation works
+- Admin can see activity listings
+- TypeScript has 0 errors

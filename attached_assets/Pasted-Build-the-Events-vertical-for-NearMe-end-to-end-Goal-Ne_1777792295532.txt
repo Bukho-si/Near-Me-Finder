@@ -1,0 +1,242 @@
+Build the Events vertical for NearMe end to end.
+
+Goal:
+NearMe Events helps people discover nearby events, activities, meetups, concerts, markets, nightlife, church/community events, sports, workshops, and family-friendly things to do across South Africa.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Add vertical:
+EVENTS
+Label: Events
+Status: Active
+
+Events should sit alongside:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events
+
+Important positioning:
+- Events are public activities happening at a specific date/time.
+- Events should expire after the event date + 24 hours.
+- Keep it practical, safe, and location-first.
+
+1. Events Browse Experience
+
+Create an events-specific browse layout when Events is selected.
+
+Route options:
+- /events
+- /browse?vertical=EVENTS
+
+Events page should include:
+- Search input: “Search events, venues, activities...”
+- Location input: “City or suburb”
+- Event category filters
+- Date filters:
+  - Today
+  - Tomorrow
+  - This weekend
+  - This week
+  - This month
+- Free/paid filter
+- Family-friendly filter
+- Indoor/outdoor filter
+- Ticket available filter
+- Verified organizer filter
+
+2. Event Categories
+
+Add categories:
+- Concerts
+- Comedy
+- Nightlife
+- Markets
+- Food & Drink
+- Sports
+- Church & Faith
+- Community Events
+- Workshops
+- Networking
+- Family & Kids
+- Festivals
+- Art & Culture
+- Fitness & Wellness
+- Charity Events
+- School & Campus
+- Business Events
+- Other Events
+
+3. Event Listing Cards
+
+Event cards should feel like event cards.
+
+Each card should show:
+- Image placeholder
+- Event title
+- Category
+- Venue
+- Suburb + city
+- Event date and time
+- Free/Paid badge
+- Family-friendly badge if relevant
+- Indoor/outdoor badge
+- Ticket available badge if relevant
+- Verified organizer badge if relevant
+- Promoted badge if relevant
+- Share button
+- View details button
+
+4. Event Detail Page
+
+Update listing detail page so event listings show event-specific fields:
+- Event title
+- Category
+- Venue
+- Location
+- Event date and time
+- Free or paid
+- Ticket URL placeholder
+- Ticket available badge
+- Family-friendly
+- Indoor/outdoor
+- Organizer details
+- Description
+- WhatsApp/contact button
+- Report listing button
+- Safety note:
+  “Confirm event details with the organizer before attending.”
+
+5. Event Details Model
+
+Use existing EventDetails model if already present, or add it:
+
+EventDetails
+- id
+- listingId
+- eventDate
+- eventTime optional
+- venue
+- ticketUrl optional
+- ticketAvailable
+- freeOrPaid
+- familyFriendly
+- indoorOutdoor
+- organizerName optional
+
+6. Expiry Logic
+
+Events should expire after eventDate + 24 hours.
+
+Requirements:
+- When creating an Event listing, set expiresAt = eventDate + 24 hours.
+- Public event browse should hide expired events.
+- Event detail page should show “This event has ended” if opened directly after expiry.
+- Provider dashboard should show countdown:
+  - “Event today”
+  - “Starts tomorrow”
+  - “Starts in 5 days”
+  - “Ended”
+- Admin should still be able to see expired events.
+
+7. Create Listing Form
+
+When vertical is Events, show event-specific fields:
+- Event title
+- Category
+- Organizer name
+- Description
+- Province
+- City
+- Suburb
+- Venue
+- Event date
+- Event time optional
+- Free or paid
+- Ticket URL optional
+- Ticket available toggle
+- Family-friendly toggle
+- Indoor/outdoor select
+- WhatsApp/contact number
+
+8. Homepage
+
+Add Events as an active vertical tab.
+
+When Events is selected on the homepage:
+- Show event-specific copy:
+  “Find events near you”
+  “Discover concerts, comedy, markets, nightlife, community events, workshops, and things to do nearby.”
+- Show quick chips:
+  Today, This weekend, Concerts, Markets, Comedy, Family
+- Add section:
+  “Events near you”
+- Show 6 upcoming event cards
+
+Keep Services as the default homepage vertical.
+
+9. Seed South African Event Listings
+
+Add realistic demo event listings:
+- Comedy night in Rosebank
+- Saturday market in Cape Town
+- Shisanyama music event in Soweto
+- Church youth event in Pretoria
+- Family fun day in Midrand
+- Networking evening in Sandton
+- Soccer viewing event in Durban
+- Art exhibition in Braamfontein
+- Fitness bootcamp in Polokwane
+- Food festival in Gqeberha
+- Campus event in Bloemfontein
+- Live jazz night in Johannesburg CBD
+- Community clean-up in Tembisa
+- Business workshop in Randburg
+- Kids activity day in Centurion
+
+Use realistic:
+- Event dates in the near future
+- Venues
+- Mix of free and paid events
+- WhatsApp numbers
+- Verified/promoted mix
+- South African cities/suburbs
+
+10. Admin
+
+Events should appear in:
+- Admin listings
+- Admin categories
+- Admin settings if vertical settings exist
+- Pending approval flow
+- Expired listings tab
+- Category counts
+- Reports queue
+
+11. Provider Dashboard
+
+Event organizers should be able to:
+- Create event listings
+- View event status
+- See countdown/end status
+- Share event links
+- See views/clicks if analytics exists
+- Edit event listings if editing is already supported
+
+12. Mobile
+
+Make Events mobile-first:
+- Search stacked on mobile
+- Date/category chips horizontally scrollable
+- Event cards clean and date-forward
+- No layout overflow
+
+13. QA
+
+After building, test:
+- /events loads
+- Events vertical appears in nav/home/browse
+- Event filters work
+- Event detail page works
+- Event listing creation works
+- Expired events are hidden from public browse
+- Event detail shows ended state after expiry
+- Admin can see event listings
+- TypeScript has 0 errors

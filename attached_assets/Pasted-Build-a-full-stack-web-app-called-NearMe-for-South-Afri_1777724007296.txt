@@ -1,0 +1,283 @@
+Build a full-stack web app called NearMe for South Africa.
+
+NearMe is a location-based marketplace platform where users can discover things near them across multiple verticals. The first MVP should focus on local services, but the architecture must support future verticals like restaurants, property, personals/social plans, jobs, and events.
+
+Use this tech stack:
+- Next.js with App Router
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Prisma ORM
+- PostgreSQL
+- Clerk or built-in auth-ready structure
+- Mobile-first responsive design
+
+Core product idea:
+Users should be able to search for nearby listings by category, location, and vertical. The first working vertical is Services, where people can find and list service providers such as painters, cleaners, plumbers, electricians, tutors, mechanics, gardeners, beauty providers, transport providers, caterers, photographers, and other local services.
+
+Brand:
+App name: NearMe
+Primary market: South Africa
+Tone: simple, trusted, local, modern
+Currency: ZAR
+Location fields: province, city, suburb
+
+Build the MVP with these pages:
+
+1. Home page
+- Search bar: “What are you looking for?”
+- Location input: “Where?”
+- Vertical selector: Services, Restaurants, Property, Personal, Jobs, Events
+- Featured categories
+- Nearby featured listings
+- CTA: “List your service”
+
+2. Browse listings page
+- Filter by vertical
+- Filter by category
+- Filter by province, city, suburb
+- Filter by rating
+- Filter by price type
+- Search results as listing cards
+
+3. Listing detail page
+- Title
+- Category
+- Location
+- Description
+- Photos placeholder
+- Price or quote label
+- Rating and reviews placeholder
+- Provider/owner details
+- WhatsApp contact button
+- Send enquiry button
+
+4. Provider profile page
+- Business/person name
+- Bio
+- Location
+- Services listed
+- Rating
+- Verification badge placeholder
+
+5. List your service page
+- Form to create a new listing
+- Fields:
+  - vertical
+  - category
+  - title
+  - description
+  - province
+  - city
+  - suburb
+  - price type: fixed, from, quote
+  - price amount
+  - WhatsApp number
+  - photos placeholder
+- Save the listing to the database
+
+6. Provider dashboard
+- View my listings
+- Add/edit listing
+- See enquiries placeholder
+- Promote listing placeholder
+
+7. Admin dashboard
+- View pending listings
+- Approve/reject listings
+- Manage categories
+- View reported listings placeholder
+
+Database architecture:
+Create a flexible listing system that supports multiple verticals.
+
+Models:
+User
+- id
+- name
+- email
+- phone
+- role: CUSTOMER, PROVIDER, ADMIN
+- createdAt
+- updatedAt
+
+Category
+- id
+- name
+- slug
+- vertical
+- icon
+- createdAt
+
+Listing
+- id
+- ownerId
+- vertical: SERVICES, RESTAURANTS, PROPERTY, PERSONAL, JOBS, EVENTS
+- categoryId
+- title
+- description
+- province
+- city
+- suburb
+- latitude optional
+- longitude optional
+- priceType: FIXED, FROM, QUOTE, FREE, CONTACT
+- priceAmount optional
+- whatsappNumber
+- status: PENDING, ACTIVE, SUSPENDED, REJECTED
+- isPromoted
+- ratingAverage
+- reviewCount
+- createdAt
+- updatedAt
+
+ServiceDetails
+- id
+- listingId
+- yearsExperience optional
+- availability optional
+- serviceArea optional
+
+RestaurantDetails
+- id
+- listingId
+- cuisine optional
+- openingHours optional
+- menuUrl optional
+- bookingUrl optional
+- deliveryOptions optional
+
+PropertyDetails
+- id
+- listingId
+- propertyType optional
+- bedrooms optional
+- bathrooms optional
+- rentOrSale optional
+- deposit optional
+- furnished optional
+
+PersonalDetails
+- id
+- listingId
+- intent optional
+- eventDate optional
+- lookingFor optional
+- ageRange optional
+- safetyPreference optional
+
+JobDetails
+- id
+- listingId
+- jobType optional
+- salaryRange optional
+- remoteOrOnsite optional
+- experienceRequired optional
+
+EventDetails
+- id
+- listingId
+- eventDate optional
+- venue optional
+- ticketUrl optional
+- ticketAvailable optional
+
+Enquiry
+- id
+- listingId
+- senderName
+- senderPhone
+- senderEmail optional
+- message
+- status: NEW, RESPONDED, CLOSED
+- createdAt
+
+Review
+- id
+- listingId
+- reviewerName
+- rating
+- comment
+- createdAt
+
+Report
+- id
+- listingId
+- reason
+- status: NEW, REVIEWED, RESOLVED
+- createdAt
+
+Seed data:
+Add sample South African provinces, cities, suburbs, categories, and demo listings.
+
+Example categories:
+Services:
+- Cleaning
+- Plumbing
+- Electrical
+- Painting
+- Gardening
+- Tutoring
+- Beauty
+- Mechanics
+- Transport
+- Catering
+- Photography
+- Tech Support
+
+Restaurants:
+- Fast Food
+- Fine Dining
+- Kota & Local Food
+- Coffee Shops
+- Takeaways
+- Family Restaurants
+
+Property:
+- Rooms
+- Apartments
+- Houses
+- Student Accommodation
+- Commercial Property
+
+Personal:
+- Events & Plus-Ones
+- Activity Partners
+- Friendship
+- Dating
+- Travel Buddies
+- Gym & Sport Partners
+
+Jobs:
+- Part-time
+- Domestic Work
+- Trade Work
+- Freelance
+- Delivery
+- Retail
+
+Events:
+- Concerts
+- Comedy
+- Markets
+- Nightlife
+- Sports
+- Community Events
+
+Design requirements:
+- Clean marketplace UI
+- Mobile-first
+- No landing page only; make the app usable immediately
+- Use cards for listing items
+- Use tabs or segmented controls for verticals
+- Use badges for category, location, promoted, and verified
+- Use icons from lucide-react
+- Keep the interface simple and practical
+- South African feel without overdoing colors
+- Primary color can be teal or green
+- Show empty states, loading states, and form validation
+
+Important:
+Do not build only a static mockup. Build a working MVP with database-backed listings, seeded demo data, browse/search/filter behavior, listing detail pages, and a create listing form.
+
+Start with the Services vertical fully working, but keep Restaurants, Property, Personal, Jobs, and Events visible as future-ready verticals.

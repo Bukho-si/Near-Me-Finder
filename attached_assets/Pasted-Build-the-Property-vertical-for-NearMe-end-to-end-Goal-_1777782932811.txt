@@ -1,0 +1,200 @@
+Build the Property vertical for NearMe end to end.
+
+Goal:
+NearMe Property helps people discover nearby rooms, apartments, houses, student accommodation, commercial spaces, and property agents across South Africa.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Add vertical:
+PROPERTY
+Label: Property
+Status: Active
+
+Property should sit alongside:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events
+
+1. Property Browse Experience
+
+Create a property-specific browse layout when Property is selected.
+
+Route options:
+- /property
+- /browse?vertical=PROPERTY
+
+Property page should include:
+- Search input: “Search rooms, apartments, houses...”
+- Location input: “City or suburb”
+- Property type filters
+- Rent/sale filter
+- Bedroom filter
+- Bathroom filter
+- Furnished filter
+- Price range filter
+- Rating/verified agent filter placeholder
+
+2. Property Categories
+
+Add categories:
+- Rooms
+- Apartments
+- Houses
+- Student Accommodation
+- Commercial Property
+- Offices
+- Shops & Retail Space
+- Shared Accommodation
+- Backyard Rooms
+- Townhouses
+- Land
+- Agents
+
+3. Property Listing Cards
+
+Property cards should be different from service cards.
+
+Each card should show:
+- Image placeholder
+- Title
+- Property type/category
+- Suburb + city
+- Price in ZAR
+- Rent or sale badge
+- Bedrooms
+- Bathrooms
+- Furnished badge if applicable
+- Verified/promoted badge if relevant
+- WhatsApp/contact button
+- View details button
+
+4. Property Detail Page
+
+Update listing detail page so property listings show property-specific fields:
+- Title
+- Property type
+- Rent or sale
+- Price
+- Location
+- Bedrooms
+- Bathrooms
+- Furnished status
+- Deposit placeholder if available
+- Description
+- Agent/owner details
+- WhatsApp/contact button
+- Reviews placeholder if relevant
+- Report listing button
+
+5. Property Details Model
+
+Use existing PropertyDetails model if already present, or add it:
+
+PropertyDetails
+- id
+- listingId
+- propertyType
+- bedrooms
+- bathrooms
+- rentOrSale
+- deposit
+- furnished
+- floorSize optional
+- parkingAvailable optional
+- petFriendly optional
+
+6. Create Listing Form
+
+When vertical is Property, show property-specific fields:
+- Listing title
+- Property type/category
+- Description
+- Province
+- City
+- Suburb
+- Price
+- Rent or sale: Rent, Sale
+- Bedrooms
+- Bathrooms
+- Deposit optional
+- Furnished toggle
+- Parking available toggle
+- Pet friendly toggle
+- WhatsApp number
+- Image placeholder
+
+7. Homepage
+
+Add Property as an active vertical tab.
+
+When Property is selected on the homepage:
+- Show property-specific copy:
+  “Find property near you”
+  “Discover rooms, apartments, houses, student accommodation, and commercial spaces nearby.”
+- Show quick chips:
+  Rooms, Apartments, Houses, Student Accommodation, Commercial, Backyard Rooms
+- Add section:
+  “Properties near you”
+- Show 6 property cards
+
+Keep Services as the default homepage vertical.
+
+8. Seed South African Property Listings
+
+Add realistic demo property listings:
+- Room to rent in Soweto
+- Backyard room in Tembisa
+- Student accommodation in Braamfontein
+- Apartment in Midrand
+- House to rent in Pretoria
+- Bachelor flat in Johannesburg CBD
+- Shared accommodation in Cape Town
+- Commercial shop space in Durban
+- Office space in Sandton
+- Townhouse in Centurion
+- Family house in Gqeberha
+- Room in Polokwane
+- Apartment in Randburg
+- Retail space in Bloemfontein
+- Land for sale in Limpopo
+
+Use realistic:
+- ZAR monthly rental or sale prices
+- WhatsApp numbers
+- Bedrooms/bathrooms
+- Mix of verified and promoted listings
+- South African suburbs and cities
+
+9. Admin
+
+Property should appear in:
+- Admin listings
+- Admin categories
+- Admin settings if vertical settings exist
+- Pending approval flow
+- Category counts
+
+10. Provider Dashboard
+
+Property owners/agents should be able to:
+- Create property listings
+- View property listing status
+- See views/clicks if analytics exists
+- Edit property listings if editing is already supported
+
+11. Mobile
+
+Make Property mobile-first:
+- Search stacked on mobile
+- Property filter chips horizontally scrollable
+- Property cards clean and image-first
+- No layout overflow
+
+12. QA
+
+After building, test:
+- /property loads
+- Property vertical appears in nav/home/browse
+- Property filters work
+- Property detail page works
+- Property listing creation works
+- Admin can see property listings
+- TypeScript has 0 errors

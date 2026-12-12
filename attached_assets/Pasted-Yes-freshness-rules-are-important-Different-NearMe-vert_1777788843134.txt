@@ -1,0 +1,96 @@
+Yes, freshness rules are important. Different NearMe verticals should have different lifespans.
+
+I would use this structure:
+
+Recommended Listing Lifetimes
+
+Vertical	Default Visibility	Why
+Personal	48 hours	Plans/social posts must stay fresh and safe
+Jobs	30 days	Most local jobs expire quickly
+Events	Until event date + 24 hours	Event posts become irrelevant after the event
+Shops & Deals	30 days	Deals and second-hand items go stale
+Property	45 days	Rentals/sales need more time but should not sit forever
+Restaurants	Permanent, refresh every 90 days	Restaurant listing is business info
+Services	Permanent, refresh every 90 days	Provider listing can stay active if business still exists
+Learning	60 days	Courses/tutoring offers may change by term/season
+Community	14 days	Local community posts need freshness
+Best Rule
+Don’t delete old listings. Mark them as:
+
+ACTIVE
+PENDING
+EXPIRED
+PAUSED
+RENEWED
+Then providers can renew them.
+
+Renewal Flow
+
+Before expiry:
+
+Send reminder or dashboard alert:
+“Your listing expires in 3 days.”
+Provider clicks:
+Renew for another 30 days
+Listing gets a fresh expiresAt
+Suggested Defaults For NearMe
+
+Personal: 48 hours
+Jobs: 30 days
+Events: event date + 24 hours
+Shops & Deals: 30 days
+Property: 45 days
+Services: 90-day freshness check
+Restaurants: 90-day freshness check
+For Services and Restaurants, I would not auto-expire harshly. Instead:
+
+Keep listing active
+Show provider a dashboard reminder every 90 days:
+“Confirm this listing is still accurate”
+If not confirmed after maybe 120 days, mark it as NEEDS_REFRESH
+After 150 days of no activity, hide it from top results or mark inactive
+Why this works
+
+Personal stays fresh
+Jobs don’t become stale
+Shops/deals don’t show sold items forever
+Property listings don’t mislead renters
+Services/restaurants don’t disappear unnecessarily
+Providers stay engaged
+Replit Prompt
+
+Add vertical-specific freshness and expiry rules for NearMe listings.
+
+Rules:
+- PERSONAL expires after 48 hours
+- JOBS expire after 30 days
+- EVENTS expire at eventDate + 24 hours
+- SHOPS_DEALS expire after 30 days
+- PROPERTY expires after 45 days
+- SERVICES do not expire automatically but require freshness confirmation every 90 days
+- RESTAURANTS do not expire automatically but require freshness confirmation every 90 days
+
+Do not delete expired listings. Mark them as EXPIRED or NEEDS_REFRESH.
+
+Database:
+- expiresAt nullable timestamp
+- expiredAt nullable timestamp
+- freshnessConfirmedAt nullable timestamp
+- status should support ACTIVE, PENDING, REJECTED, SUSPENDED, EXPIRED, NEEDS_REFRESH
+
+Provider dashboard:
+- Show expiry countdown for expiring verticals
+- Show freshness reminder for Services and Restaurants
+- Add Renew button for expired/near-expiring listings
+- Add Confirm still accurate button for Services and Restaurants
+
+Public browse:
+- Hide EXPIRED listings
+- Hide NEEDS_REFRESH listings from public browse unless admin chooses otherwise
+
+Admin:
+- Show expired listings and needs-refresh listings in admin filters
+- Allow admin to reactivate or suspend
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+This keeps the whole platform alive and trustworthy.

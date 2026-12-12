@@ -1,0 +1,67 @@
+Run a cross-vertical QA and consistency pass for NearMe.
+
+Goal:
+Make Services, Shops & Deals, Restaurants, and Property feel like one polished platform while keeping each vertical’s unique card layout.
+
+Check and fix:
+
+1. Navigation
+- Services, Shops & Deals, Restaurants, and Property should be visible as active verticals.
+- Personal, Jobs, and Events should remain Coming Soon if not built.
+- Nav should not overflow on mobile.
+
+2. Homepage vertical tabs
+- Services default
+- Shops & Deals active and working
+- Restaurants active and working
+- Property active and working
+- Coming Soon tabs should be visually disabled or clearly labelled.
+
+3. Browse routing
+Confirm these work:
+- /browse?vertical=SERVICES
+- /shops
+- /restaurants
+- /property
+
+4. Search
+- Home search should preserve selected vertical.
+- Searching Services goes to service browse.
+- Searching Shops & Deals goes to shops/deals browse.
+- Searching Restaurants goes to restaurant browse.
+- Searching Property goes to property browse.
+
+5. Listing detail
+- Service listings show service-style details.
+- Shops & Deals listings show condition/item/shop details.
+- Restaurant listings show restaurant info.
+- Property listings show property info.
+- All detail pages show location, contact, status, report button, and verified/promoted badges.
+
+6. Create listing
+- Services shows service fields.
+- Shops & Deals shows item/shop fields.
+- Restaurants shows restaurant fields.
+- Property shows property fields.
+- New provider listings follow approval rules.
+
+7. Provider dashboard
+- Cards/rows should show useful data for all active verticals.
+- Status badges should work.
+- No broken rendering for restaurant/property/shop listings.
+
+8. Admin dashboard
+- Pending approval works for all verticals.
+- Category counts are correct.
+- Admin can see Services, Shops & Deals, Restaurants, and Property listings.
+
+9. Empty states
+- Each active vertical has a helpful empty state.
+- Empty states include a relevant CTA.
+
+10. TypeScript and runtime
+- Run typecheck.
+- Fix console/runtime errors.
+- Confirm mobile layout does not overflow.
+
+Do not mention escrow, payments, deposits, or dispute resolution.

@@ -1,0 +1,111 @@
+Add a Takealot-inspired “Shops & Deals” experience to NearMe, but keep it original and branded as NearMe.
+
+Do not copy Takealot branding, colors, images, or text. Use the layout pattern only.
+
+Goal:
+NearMe should help users discover nearby small shops, phone repair shops, accessories sellers, electronics sellers, spaza shops, and second-hand items.
+
+Add a new vertical:
+SHOPS_DEALS
+Label: “Shops & Deals”
+
+Update vertical list:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events
+
+For the Shops & Deals page/vertical, create a marketplace layout inspired by Takealot:
+
+1. Department sidebar
+Show categories in a left sidebar on desktop:
+- Phone Repairs
+- Laptop Repairs
+- Phone Accessories
+- Electronics
+- Second-hand Phones
+- Second-hand Furniture
+- Appliances
+- Clothing & Sneakers
+- Beauty Supplies
+- Spaza & Convenience
+- Local Market Sellers
+- Other Deals
+
+On mobile, make this a horizontal scrollable category bar or dropdown.
+
+2. Top search area
+Add a large search bar:
+Placeholder: “Search for shops, repairs, accessories, deals...”
+Include location input:
+Placeholder: “City or suburb”
+
+3. Promo tabs
+Add a horizontal promo nav:
+- NearMe Deals
+- Phone Repairs
+- Accessories
+- Second-hand
+- Local Shops
+- New Listings
+- Promoted
+
+4. Hero deal banner
+Add a large clean banner section for Shops & Deals:
+Headline: “Affordable deals near you”
+Subtext: “Find phone repairs, accessories, second-hand items, and local shops in your area.”
+CTA: “Browse deals”
+Secondary CTA: “List an item or shop”
+
+5. Product/deal cards
+For SHOPS_DEALS listings, cards should look more product/deal-like than service cards.
+
+Each card should show:
+- Image placeholder
+- Title
+- Category
+- Shop/seller name
+- Suburb + city
+- Price in ZAR or “Contact for price”
+- Condition if relevant: New, Used, Refurbished
+- WhatsApp button
+- Verified badge if seller is verified
+- Promoted badge if promoted
+
+6. Add listing form updates
+When vertical is Shops & Deals, show fields:
+- Item/shop title
+- Category
+- Description
+- Province
+- City
+- Suburb
+- Price
+- Condition: New, Used, Refurbished, Service
+- WhatsApp number
+- Seller/shop name
+- Image placeholder
+
+7. Seed realistic South African Shops & Deals listings:
+- iPhone screen repair in Tembisa
+- Samsung screen replacement in Soweto
+- Phone covers and chargers in Johannesburg CBD
+- Laptop battery replacement in Pretoria CBD
+- Second-hand Samsung A-series phones in Braamfontein
+- Used couches in Midrand
+- Fridge repairs in Durban
+- Sneaker resale in Rosebank
+- Beauty supplies in Polokwane
+- Spaza specials in Umlazi
+- Local market seller in Cape Town
+- Refurbished laptops in Randburg
+
+8. Homepage update
+Add “Shops & Deals” as a visible vertical tab.
+Add a section called “Affordable shops and deals nearby”.
+Show 6 promoted or recent SHOPS_DEALS listings.
+
+9. Browse page update
+When Shops & Deals is selected, use the product/deal card layout.
+Other verticals should keep their current listing card layout.
+
+10. Keep Services as the default vertical.
+11. Do not mention escrow, payments, deposits, or dispute resolution.
+12. Keep the app mobile-first and make sure the sidebar does not break mobile layout.

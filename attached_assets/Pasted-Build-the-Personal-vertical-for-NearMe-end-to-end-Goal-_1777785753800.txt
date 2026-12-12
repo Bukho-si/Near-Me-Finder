@@ -1,0 +1,202 @@
+Build the Personal vertical for NearMe end to end.
+
+Goal:
+NearMe Personal helps adults discover nearby social plans, plus-ones, activity partners, friendship opportunities, travel buddies, gym partners, and casual social events. It should feel safe, social, and activity-based, not like an adult classifieds site.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Add vertical:
+PERSONAL
+Label: Personal
+Status: Active
+
+Personal should sit alongside:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events
+
+Important safety positioning:
+- Personal is for 18+ users only.
+- No explicit content.
+- Keep copy focused on plans, events, activity partners, friendship, dating, and social discovery.
+- Include report buttons and safety hints.
+
+1. Personal Browse Experience
+
+Create a personal-specific browse layout when Personal is selected.
+
+Route options:
+- /personal
+- /browse?vertical=PERSONAL
+
+Personal page should include:
+- Search input: “Search plans, activities, people...”
+- Location input: “City or suburb”
+- Intent filters
+- Date/event filters
+- Age range placeholder
+- Safety preference filter placeholder
+- Category chips
+
+2. Personal Categories
+
+Add categories:
+- Events & Plus-Ones
+- Activity Partners
+- Friendship
+- Dating
+- Travel Buddies
+- Gym & Sport Partners
+- Food, Coffee & Drinks
+- Concerts & Nightlife
+- Community Meetups
+- Study Partners
+- Hobby Groups
+- New in Town
+
+3. Personal Listing Cards
+
+Personal cards should feel like social plan cards, not dating ads.
+
+Each card should show:
+- Image/avatar placeholder
+- Title
+- Category/intent
+- Suburb + city
+- Event/activity date if available
+- Looking for: friend, group, plus-one, activity partner, date
+- Safety preference badge, e.g. “Public meetup”
+- 18+ badge
+- Verified badge if user is verified
+- WhatsApp/contact or “Message” placeholder
+- Share button
+
+4. Personal Detail Page
+
+Update listing detail page so personal listings show personal-specific fields:
+- Title
+- Intent/category
+- Location
+- Event/activity date
+- Looking for
+- Age range placeholder
+- Safety preference
+- Description
+- Poster details
+- Contact/message placeholder
+- Report listing button
+- Safety note:
+  “Meet in public places, tell someone where you’re going, and report suspicious listings.”
+
+5. Personal Details Model
+
+Use existing PersonalDetails model if already present, or add it:
+
+PersonalDetails
+- id
+- listingId
+- intent
+- eventDate
+- lookingFor
+- ageRange
+- safetyPreference
+
+6. Create Listing Form
+
+When vertical is Personal, show personal-specific fields:
+- Post title
+- Category/intent
+- Description
+- Province
+- City
+- Suburb
+- Event/activity date optional
+- Looking for:
+  - Friend
+  - Group
+  - Plus-one
+  - Activity partner
+  - Date
+  - Travel buddy
+  - Study partner
+- Age range optional
+- Safety preference:
+  - Public meetup
+  - Group setting
+  - Chat first
+  - Event venue
+- WhatsApp/contact optional
+- 18+ confirmation checkbox:
+  “I confirm this post is for adults 18+ and contains no explicit content.”
+
+Require the 18+ checkbox before submission.
+
+7. Homepage
+
+Add Personal as an active vertical tab.
+
+When Personal is selected on the homepage:
+- Show personal-specific copy:
+  “Find plans and people near you”
+  “Discover plus-ones, activity partners, friendship, events, and social plans nearby.”
+- Show quick chips:
+  Plus-Ones, Activity Partners, Friendship, Coffee, Gym, Concerts
+- Add section:
+  “Social plans near you”
+- Show 6 personal cards
+
+Keep Services as the default homepage vertical.
+
+8. Seed South African Personal Listings
+
+Add realistic, safe demo listings:
+- Extra concert ticket in Johannesburg
+- Coffee and conversation in Sandton
+- Looking for hiking group in Cape Town
+- Gym partner in Midrand
+- Plus-one for comedy night in Pretoria
+- Food market buddy in Durban
+- Study partner in Braamfontein
+- New in town in Gqeberha
+- Travel buddy for weekend trip from Johannesburg
+- Soccer watching group in Soweto
+- Church/community event companion in Polokwane
+- Beach walk group in Durban
+
+Use safe, friendly descriptions. Avoid adult or explicit language.
+
+9. Admin
+
+Personal should appear in:
+- Admin listings
+- Admin categories
+- Admin settings if vertical settings exist
+- Pending approval flow
+- Category counts
+- Reports queue
+
+10. Moderation/Safety
+
+Add extra safety controls for Personal:
+- Personal posts from providers should default to PENDING unless admin-created
+- Show “18+” badge
+- Show report button clearly
+- Add safety note on detail page
+- Avoid public display of sensitive contact information if possible; use contact/message button
+
+11. Mobile
+
+Make Personal mobile-first:
+- Search stacked on mobile
+- Category chips horizontally scrollable
+- Social plan cards clean and friendly
+- No layout overflow
+
+12. QA
+
+After building, test:
+- /personal loads
+- Personal vertical appears in nav/home/browse
+- Personal filters work
+- Personal detail page works
+- Personal listing creation requires 18+ confirmation
+- Admin can see personal listings
+- TypeScript has 0 errors

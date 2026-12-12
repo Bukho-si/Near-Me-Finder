@@ -1,0 +1,114 @@
+Before building Events, audit the existing Personal vertical and migrate event-like features into the new Events vertical.
+
+Goal:
+Personal should focus on social companion posts. Events should own actual public events and activities.
+
+Rule:
+- Events = public event/activity listing
+- Personal = person looking for someone to join, meet, or socialize
+
+1. Audit Personal categories
+
+Move or duplicate these concepts into Events:
+- Events & Plus-Ones
+- Concerts & Nightlife
+- Community Meetups
+- Food, Coffee & Drinks if used as public event/meetup
+- Hobby Groups if used as organized events
+
+Keep these in Personal:
+- Women looking for Men
+- Men looking for Women
+- Women looking for Women
+- Men looking for Men
+- Dating
+- Friendship & Activity Partners
+- Gym & Sport Partners
+- Travel Buddies
+- New in Town
+- Plus-one requests where a user is looking for a companion
+
+2. Rename Personal category if needed
+Change:
+- “Events & Plus-Ones”
+To:
+- “Plus-Ones”
+
+Because the actual event belongs in Events, while the companion request belongs in Personal.
+
+Change:
+- “Concerts & Nightlife”
+To:
+- “Concert & Nightlife Companion”
+
+Change:
+- “Food, Coffee & Drinks”
+To:
+- “Coffee & Social Plans”
+
+3. Events categories to create
+
+Add these to Events:
+- Concerts
+- Comedy
+- Nightlife
+- Markets
+- Food & Drink
+- Sports
+- Church & Faith
+- Community Events
+- Workshops
+- Networking
+- Family & Kids
+- Festivals
+- Art & Culture
+- Fitness & Wellness
+- Charity Events
+- School & Campus
+- Business Events
+- Other Events
+
+4. Migrate existing Personal seed listings
+
+If existing Personal listings are actual public events, move them to Events:
+Examples:
+- Comedy night listing → Events / Comedy
+- Church/community event listing → Events / Church & Faith or Community Events
+- Food market buddy listing:
+  - If it is the actual food market, move to Events / Markets
+  - If it is someone looking for a buddy to attend, keep in Personal / Plus-Ones or Coffee & Social Plans
+
+5. Keep Personal companion posts
+
+Examples that should stay in Personal:
+- “Looking for a plus-one for comedy night”
+- “Coffee and conversation in Sandton”
+- “Gym partner in Midrand”
+- “New in town in Gqeberha”
+- “Travel buddy for weekend trip”
+
+6. Cross-linking idea
+On Event detail pages, add a placeholder CTA:
+“Looking for someone to go with? Post a Personal plan.”
+
+On Personal detail pages that mention an event, add a placeholder:
+“Related event feature coming soon.”
+
+7. Expiry rules
+- Personal posts remain valid for 48 hours.
+- Events expire after eventDate + 24 hours.
+
+8. UI copy
+Personal copy should say:
+“Find people and plans near you.”
+
+Events copy should say:
+“Find events and things to do near you.”
+
+9. QA
+After migration:
+- Personal should not look like an event directory.
+- Events should own public event listings.
+- Personal should own companion/social posts.
+- No duplicate confusing categories.
+- TypeScript must have 0 errors.

@@ -1,0 +1,82 @@
+Add social sharing for every NearMe listing/post.
+
+Goal:
+Every listing detail page and listing card should make it easy to share the listing link on social media or messaging apps.
+
+Requirements:
+
+1. Listing detail page
+Add a clear “Share” button near the contact/actions area.
+
+When clicked, open a share menu with:
+- Copy link
+- WhatsApp
+- Facebook
+- X/Twitter
+- LinkedIn
+- Email
+
+2. Listing cards
+Add a small share icon button on listing cards for all active verticals:
+- Services cards
+- Shops & Deals cards
+- Restaurant cards
+- Property cards
+
+The card share button should:
+- Copy the listing link or open the same share menu
+- Not interfere with opening the card/details page
+
+3. Web Share API
+If the browser supports navigator.share, use it first on mobile:
+- title: listing title
+- text: short listing description or “Check this out on NearMe”
+- url: listing detail URL
+
+If Web Share API is not available, show the custom share menu.
+
+4. Share URLs
+Generate proper share links:
+- WhatsApp: https://wa.me/?text=...
+- Facebook: https://www.facebook.com/sharer/sharer.php?u=...
+- X/Twitter: https://twitter.com/intent/tweet?text=...&url=...
+- LinkedIn: https://www.linkedin.com/sharing/share-offsite/?url=...
+- Email: mailto:?subject=...&body=...
+
+5. Copy link
+- Copy the full listing URL to clipboard
+- Show toast/success message: “Link copied”
+
+6. Public URLs
+Make sure every listing has a public URL like:
+- /listings/:id
+or keep the existing listing detail route if already used.
+
+7. Open Graph metadata placeholder
+If the current stack supports it, add basic share metadata for listing pages:
+- title
+- description
+- image placeholder
+- url
+
+If Open Graph is not straightforward in this Vite/React app, add a TODO/comment and keep share links working.
+
+8. Tracking
+If analytics exists, track:
+- SHARE_CLICK
+- COPY_LINK
+- WHATSAPP_SHARE
+- FACEBOOK_SHARE
+- X_SHARE
+- LINKEDIN_SHARE
+- EMAIL_SHARE
+
+If analytics does not exist yet, add a simple placeholder function or TODO.
+
+9. Design
+- Use lucide-react Share2 icon
+- Keep button compact on cards
+- On detail page, use a labelled “Share” button
+- Make it mobile-friendly
+
+10. Do not mention escrow, payments, deposits, or dispute resolution.

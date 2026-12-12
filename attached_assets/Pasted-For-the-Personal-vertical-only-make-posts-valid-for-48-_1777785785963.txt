@@ -1,0 +1,89 @@
+For the Personal vertical only, make posts valid for 48 hours.
+
+Goal:
+NearMe Personal posts should be temporary social/activity posts. They should expire automatically after 48 hours.
+
+Do not apply this to Services, Shops & Deals, Restaurants, or Property.
+
+Requirements:
+
+1. Database
+Add expiry support to listings:
+- expiresAt nullable timestamp
+- expiredAt nullable timestamp optional
+- status should support EXPIRED if not already supported
+
+When a listing has vertical PERSONAL:
+- Set expiresAt = createdAt + 48 hours
+- New Personal posts should default to PENDING unless created by ADMIN
+- Once approved/active, they still expire 48 hours after creation or after approval if easier; choose one consistent approach and document it in a comment.
+
+Recommended:
+- expiresAt = createdAt + 48 hours
+
+2. API behavior
+Public listing queries should not show expired PERSONAL listings.
+Expired Personal posts should be excluded from:
+- /personal
+- /browse?vertical=PERSONAL
+- homepage Personal sections
+- public listing search
+
+Non-personal listings should not be affected.
+
+3. Listing detail
+If a Personal listing is expired:
+- Show a clear “This post has expired” message
+- Hide or disable contact/message button
+- Keep report/share if appropriate
+- Do not show it in public browse results
+
+4. Provider dashboard
+For Personal posts, show:
+- Status badge: ACTIVE, PENDING, EXPIRED
+- Expiry countdown: “Expires in 12h 30m” or “Expired”
+- If expired, show helper text: “Personal posts are visible for 48 hours.”
+
+5. Admin dashboard
+Admin should be able to see expired Personal posts if filtering all listings.
+Pending Personal posts should still appear before expiry.
+Admin approval should not remove the 48-hour rule.
+
+6. Personal create form
+Add clear helper text:
+“Personal posts stay visible for 48 hours to keep plans fresh.”
+
+7. Personal cards
+Show a small time badge:
+- “Expires in 2 days”
+- “Expires in 8 hours”
+- “Expired” if admin/provider dashboard context
+
+8. Age gate
+Add an age confirmation gate for Personal:
+- When visiting /personal for the first time, show a modal:
+  “NearMe Personal is for adults 18+.”
+  Buttons:
+  - “I am 18 or older”
+  - “Leave”
+- Store confirmation in localStorage.
+- Do not show the modal again after confirmation.
+- Also require 18+ confirmation checkbox when creating a Personal post.
+
+9. Moderation/safety copy
+Keep copy safe and social:
+- Plans
+- Plus-ones
+- Activity partners
+- Friendship
+- Social events
+Avoid adult/explicit language.
+
+10. QA
+Test:
+- Creating a Personal post sets expiresAt
+- Expired Personal posts do not appear in public browse
+- Services/Shops/Restaurants/Property listings do not expire
+- Dashboard shows expiry countdown
+- /personal shows age gate
+- TypeScript has 0 errors

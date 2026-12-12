@@ -1,0 +1,1659 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: NearMe South Africa marketplace API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: listings
+    description: Listing operations
+  - name: categories
+    description: Category operations
+  - name: enquiries
+    description: Enquiry operations
+  - name: reviews
+    description: Review operations
+  - name: users
+    description: User operations
+  - name: stats
+    description: Stats and summary operations
+  - name: admin
+    description: Admin-only settings operations
+
+paths:
+  /auth/signup:
+    post:
+      operationId: authSignup
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupBody"
+      responses:
+        "201":
+          description: User created and session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "400":
+          description: Validation error
+        "409":
+          description: Email already in use
+
+  /auth/login:
+    post:
+      operationId: authLogin
+      tags: [auth]
+      summary: Log in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Logged in successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: authLogout
+      tags: [auth]
+      summary: Log out current session
+      responses:
+        "200":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: authMe
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "401":
+          description: Not authenticated
+
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /listings:
+    get:
+      operationId: getListings
+      tags: [listings]
+      summary: Browse listings with filters
+      parameters:
+        - name: vertical
+          in: query
+          schema:
+            type: string
+            enum: [SERVICES, SHOPS_DEALS, RESTAURANTS, PROPERTY, PERSONAL, JOBS, EVENTS, SPORTS_ACTIVITIES]
+        - name: categoryId
+          in: query
+          schema:
+            type: integer
+        - name: province
+          in: query
+          schema:
+            type: string
+        - name: city
+          in: query
+          schema:
+            type: string
+        - name: suburb
+          in: query
+          schema:
+            type: string
+        - name: priceType
+          in: query
+          schema:
+            type: string
+            enum: [FIXED, FROM, QUOTE, FREE, CONTACT]
+        - name: minRating
+          in: query
+          schema:
+            type: number
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [PENDING, ACTIVE, SUSPENDED, REJECTED, EXPIRED, NEEDS_REFRESH, PAUSED, RENEWED]
+        - name: isPromoted
+          in: query
+          schema:
+            type: boolean
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [recommended, newest, rating, price_asc, price_desc, expiring_soon, nearest]
+        - name: verifiedOnly
+          in: query
+          schema:
+            type: boolean
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+        - name: lat
+          in: query
+          schema:
+            type: number
+        - name: lng
+          in: query
+          schema:
+            type: number
+        - name: radiusKm
+          in: query
+          schema:
+            type: number
+        - name: needsCategoryReview
+          in: query
+          schema:
+            type: boolean
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of listings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListingsResponse"
+    post:
+      operationId: createListing
+      tags: [listings]
+      summary: Create a new listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateListingBody"
+      responses:
+        "201":
+          description: Created listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+        "422":
+          description: Category mismatch detected — user confirmation required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryMismatchError"
+
+  /listings/featured:
+    get:
+      operationId: getFeaturedListings
+      tags: [listings]
+      summary: Get featured/promoted listings for home page
+      parameters:
+        - name: vertical
+          in: query
+          schema:
+            type: string
+            enum: [SERVICES, SHOPS_DEALS, RESTAURANTS, PROPERTY, PERSONAL, JOBS, EVENTS, SPORTS_ACTIVITIES]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 8
+      responses:
+        "200":
+          description: Featured listings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Listing"
+
+  /listings/{id}:
+    get:
+      operationId: getListing
+      tags: [listings]
+      summary: Get a single listing by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Listing detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListingDetail"
+        "404":
+          description: Not found
+    put:
+      operationId: updateListing
+      tags: [listings]
+      summary: Update a listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateListingBody"
+      responses:
+        "200":
+          description: Updated listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+    delete:
+      operationId: deleteListing
+      tags: [listings]
+      summary: Delete a listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /listings/{id}/status:
+    patch:
+      operationId: updateListingStatus
+      tags: [listings]
+      summary: Update listing status (admin approve/reject/reactivate)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateListingStatusBody"
+      responses:
+        "200":
+          description: Updated listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+
+  /listings/{id}/renew:
+    post:
+      operationId: renewListing
+      tags: [listings]
+      summary: Renew an expired or near-expiring listing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Renewed listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+        "404":
+          description: Not found
+
+  /listings/{id}/resolve-category-review:
+    post:
+      operationId: resolveListingCategoryReview
+      tags: [listings]
+      summary: Admin resolves a category review flag (keep, move, or reject)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResolveCategoryReviewBody"
+      responses:
+        "200":
+          description: Resolved listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+        "404":
+          description: Not found
+
+  /listings/{id}/confirm-freshness:
+    post:
+      operationId: confirmListingFreshness
+      tags: [listings]
+      summary: Confirm a listing is still accurate (Services / Restaurants)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Freshness confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Listing"
+        "404":
+          description: Not found
+
+  /categories:
+    get:
+      operationId: getCategories
+      tags: [categories]
+      summary: Get all categories optionally filtered by vertical
+      parameters:
+        - name: vertical
+          in: query
+          schema:
+            type: string
+            enum: [SERVICES, SHOPS_DEALS, RESTAURANTS, PROPERTY, PERSONAL, JOBS, EVENTS, SPORTS_ACTIVITIES]
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [categories]
+      summary: Create a category (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCategoryBody"
+      responses:
+        "201":
+          description: Created category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  /enquiries:
+    post:
+      operationId: createEnquiry
+      tags: [enquiries]
+      summary: Send an enquiry for a listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEnquiryBody"
+      responses:
+        "201":
+          description: Created enquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enquiry"
+
+  /enquiries/listing/{listingId}:
+    get:
+      operationId: getEnquiriesByListing
+      tags: [enquiries]
+      summary: Get enquiries for a listing (provider dashboard)
+      parameters:
+        - name: listingId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of enquiries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Enquiry"
+
+  /reviews:
+    post:
+      operationId: createReview
+      tags: [reviews]
+      summary: Submit a review for a listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReviewBody"
+      responses:
+        "201":
+          description: Created review
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+
+  /reviews/listing/{listingId}:
+    get:
+      operationId: getReviewsByListing
+      tags: [reviews]
+      summary: Get reviews for a listing
+      parameters:
+        - name: listingId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Review"
+
+  /users:
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create or upsert a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "201":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}/listings:
+    get:
+      operationId: getListingsByUser
+      tags: [users]
+      summary: Get all listings by a user (provider profile)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User listings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Listing"
+
+  /stats/summary:
+    get:
+      operationId: getStatsSummary
+      tags: [stats]
+      summary: Get platform summary stats (admin dashboard)
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsSummary"
+
+  /admin/settings:
+    get:
+      operationId: getAdminSettings
+      tags: [admin]
+      summary: Get all platform settings (admin)
+      responses:
+        "200":
+          description: Platform settings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlatformSetting"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Access denied
+    put:
+      operationId: upsertAdminSettings
+      tags: [admin]
+      summary: Bulk upsert platform settings (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertSettingsBody"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlatformSetting"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Access denied
+
+  /admin/verticals:
+    get:
+      operationId: getAdminVerticals
+      tags: [admin]
+      summary: Get all vertical configs (admin)
+      responses:
+        "200":
+          description: Vertical configs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VerticalConfig"
+    post:
+      operationId: createAdminVertical
+      tags: [admin]
+      summary: Create a vertical config (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVerticalBody"
+      responses:
+        "201":
+          description: Created vertical
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerticalConfig"
+
+  /admin/verticals/{id}:
+    patch:
+      operationId: updateAdminVertical
+      tags: [admin]
+      summary: Update a vertical config (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateVerticalBody"
+      responses:
+        "200":
+          description: Updated vertical
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerticalConfig"
+
+  /admin/categories:
+    get:
+      operationId: getAdminCategories
+      tags: [admin]
+      summary: Get all categories with admin details
+      parameters:
+        - name: vertical
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Admin categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdminCategory"
+    post:
+      operationId: createAdminCategory
+      tags: [admin]
+      summary: Create a category (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAdminCategoryBody"
+      responses:
+        "201":
+          description: Created category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCategory"
+
+  /admin/categories/{id}:
+    patch:
+      operationId: updateAdminCategory
+      tags: [admin]
+      summary: Update a category (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAdminCategoryBody"
+      responses:
+        "200":
+          description: Updated category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCategory"
+
+  /admin/locations:
+    get:
+      operationId: getAdminLocations
+      tags: [admin]
+      summary: Get all locations (admin)
+      parameters:
+        - name: province
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Locations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Location"
+    post:
+      operationId: createAdminLocation
+      tags: [admin]
+      summary: Create a location (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLocationBody"
+      responses:
+        "201":
+          description: Created location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+
+  /admin/locations/{id}:
+    patch:
+      operationId: updateAdminLocation
+      tags: [admin]
+      summary: Update a location (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLocationBody"
+      responses:
+        "200":
+          description: Updated location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+
+  /stats/categories:
+    get:
+      operationId: getCategoryStats
+      tags: [stats]
+      summary: Get listing counts per category (home page)
+      parameters:
+        - name: vertical
+          in: query
+          schema:
+            type: string
+            enum: [SERVICES, SHOPS_DEALS, RESTAURANTS, PROPERTY, PERSONAL, JOBS, EVENTS, SPORTS_ACTIVITIES]
+      responses:
+        "200":
+          description: Category stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryStat"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    Vertical:
+      type: string
+      enum: [SERVICES, SHOPS_DEALS, RESTAURANTS, PROPERTY, PERSONAL, JOBS, EVENTS, SPORTS_ACTIVITIES]
+
+    PriceType:
+      type: string
+      enum: [FIXED, FROM, QUOTE, FREE, CONTACT]
+
+    ListingStatus:
+      type: string
+      enum: [PENDING, ACTIVE, SUSPENDED, REJECTED, EXPIRED, NEEDS_REFRESH, PAUSED, RENEWED]
+
+    UserRole:
+      type: string
+      enum: [CUSTOMER, PROVIDER, ADMIN]
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        vertical:
+          $ref: "#/components/schemas/Vertical"
+        icon:
+          type: string
+        listingCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, slug, vertical, icon, createdAt]
+
+    CreateCategoryBody:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        vertical:
+          $ref: "#/components/schemas/Vertical"
+        icon:
+          type: string
+      required: [name, slug, vertical, icon]
+
+    Listing:
+      type: object
+      properties:
+        id:
+          type: integer
+        ownerId:
+          type: integer
+        ownerName:
+          type: string
+        ownerEmail:
+          type: string
+        vertical:
+          $ref: "#/components/schemas/Vertical"
+        categoryId:
+          type: integer
+        categoryName:
+          type: string
+        categoryIcon:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        suburb:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        priceType:
+          $ref: "#/components/schemas/PriceType"
+        priceAmount:
+          type: number
+        whatsappNumber:
+          type: string
+        status:
+          $ref: "#/components/schemas/ListingStatus"
+        isPromoted:
+          type: boolean
+        ownerIsVerified:
+          type: boolean
+        ratingAverage:
+          type: number
+        reviewCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        expiredAt:
+          type: string
+          format: date-time
+          nullable: true
+        freshnessConfirmedAt:
+          type: string
+          format: date-time
+          nullable: true
+        distanceKm:
+          type: number
+          nullable: true
+        needsCategoryReview:
+          type: boolean
+          nullable: true
+        suggestedVertical:
+          type: string
+          nullable: true
+        categoryReviewReason:
+          type: string
+          nullable: true
+      required: [id, ownerId, vertical, categoryId, title, description, province, city, suburb, priceType, whatsappNumber, status, isPromoted, ratingAverage, reviewCount, createdAt, updatedAt]
+
+    ListingDetail:
+      allOf:
+        - $ref: "#/components/schemas/Listing"
+        - type: object
+          properties:
+            serviceDetails:
+              $ref: "#/components/schemas/ServiceDetails"
+            restaurantDetails:
+              $ref: "#/components/schemas/RestaurantDetails"
+            propertyDetails:
+              $ref: "#/components/schemas/PropertyDetails"
+            jobDetails:
+              $ref: "#/components/schemas/JobDetails"
+            eventDetails:
+              $ref: "#/components/schemas/EventDetails"
+            activityDetails:
+              $ref: "#/components/schemas/ActivityDetails"
+            recentReviews:
+              type: array
+              items:
+                $ref: "#/components/schemas/Review"
+
+    ServiceDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        yearsExperience:
+          type: string
+        availability:
+          type: string
+        serviceArea:
+          type: string
+
+    RestaurantDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        cuisine:
+          type: string
+        openingHours:
+          type: string
+        menuUrl:
+          type: string
+        bookingUrl:
+          type: string
+        deliveryOptions:
+          type: string
+        priceLevel:
+          type: string
+        dineInAvailable:
+          type: boolean
+        takeawayAvailable:
+          type: boolean
+        deliveryAvailable:
+          type: boolean
+
+    PropertyDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        propertyType:
+          type: string
+        bedrooms:
+          type: integer
+        bathrooms:
+          type: integer
+        rentOrSale:
+          type: string
+        deposit:
+          type: string
+        furnished:
+          type: boolean
+        floorSize:
+          type: string
+        parkingAvailable:
+          type: boolean
+        petFriendly:
+          type: boolean
+
+    JobDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        jobType:
+          type: string
+        salaryRange:
+          type: string
+        remoteOrOnsite:
+          type: string
+        experienceRequired:
+          type: string
+
+    EventDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        eventDate:
+          type: string
+        eventTime:
+          type: string
+          nullable: true
+        venue:
+          type: string
+        ticketUrl:
+          type: string
+          nullable: true
+        ticketAvailable:
+          type: boolean
+        freeOrPaid:
+          type: string
+        familyFriendly:
+          type: boolean
+        indoorOutdoor:
+          type: string
+        organizerName:
+          type: string
+          nullable: true
+
+    ActivityDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        activityType:
+          type: string
+          nullable: true
+        skillLevel:
+          type: string
+        schedule:
+          type: string
+          nullable: true
+        freeOrPaid:
+          type: string
+        indoorOutdoor:
+          type: string
+        groupOrSolo:
+          type: string
+        equipmentNeeded:
+          type: string
+          nullable: true
+        organizerName:
+          type: string
+          nullable: true
+        contactMethod:
+          type: string
+          nullable: true
+
+    CreateListingBody:
+      type: object
+      properties:
+        ownerId:
+          type: integer
+        vertical:
+          $ref: "#/components/schemas/Vertical"
+        categoryId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        suburb:
+          type: string
+        priceType:
+          $ref: "#/components/schemas/PriceType"
+        priceAmount:
+          type: number
+        whatsappNumber:
+          type: string
+        serviceDetails:
+          $ref: "#/components/schemas/ServiceDetails"
+        restaurantDetails:
+          $ref: "#/components/schemas/RestaurantDetails"
+        propertyDetails:
+          $ref: "#/components/schemas/PropertyDetails"
+        jobDetails:
+          $ref: "#/components/schemas/JobDetails"
+        eventDetails:
+          $ref: "#/components/schemas/EventDetails"
+        activityDetails:
+          $ref: "#/components/schemas/ActivityDetails"
+        confirmCategoryOverride:
+          type: boolean
+          description: Set to true to confirm posting despite a category mismatch warning
+      required: [ownerId, vertical, categoryId, title, description, province, city, suburb, priceType, whatsappNumber]
+
+    UpdateListingBody:
+      type: object
+      properties:
+        categoryId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        suburb:
+          type: string
+        priceType:
+          $ref: "#/components/schemas/PriceType"
+        priceAmount:
+          type: number
+        whatsappNumber:
+          type: string
+
+    UpdateListingStatusBody:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/ListingStatus"
+      required: [status]
+
+    ListingsResponse:
+      type: object
+      properties:
+        listings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Listing"
+        total:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+      required: [listings, total, limit, offset]
+
+    Enquiry:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        listingTitle:
+          type: string
+        senderName:
+          type: string
+        senderPhone:
+          type: string
+        senderEmail:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+          enum: [NEW, RESPONDED, CLOSED]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, listingId, senderName, senderPhone, message, status, createdAt]
+
+    CreateEnquiryBody:
+      type: object
+      properties:
+        listingId:
+          type: integer
+        senderName:
+          type: string
+        senderPhone:
+          type: string
+        senderEmail:
+          type: string
+        message:
+          type: string
+      required: [listingId, senderName, senderPhone, message]
+
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+        listingId:
+          type: integer
+        reviewerName:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, listingId, reviewerName, rating, createdAt]
+
+    CreateReviewBody:
+      type: object
+      properties:
+        listingId:
+          type: integer
+        reviewerName:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+      required: [listingId, reviewerName, rating]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+        isVerified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, email, role, isVerified, createdAt]
+
+    CreateUserBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+      required: [name, email, role]
+
+    AuthUser:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+        isVerified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, email, role, isVerified, createdAt]
+
+    SignupBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+      required: [name, email, password]
+
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    PlatformSetting:
+      type: object
+      properties:
+        id:
+          type: integer
+        key:
+          type: string
+        value:
+          type: string
+          nullable: true
+        type:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, key, type, updatedAt]
+
+    UpsertSettingsBody:
+      type: object
+      properties:
+        settings:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+                nullable: true
+              type:
+                type: string
+            required: [key, type]
+      required: [settings]
+
+    VerticalConfig:
+      type: object
+      properties:
+        id:
+          type: integer
+        key:
+          type: string
+        label:
+          type: string
+        slug:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, COMING_SOON, HIDDEN]
+        sortOrder:
+          type: integer
+        showOnHome:
+          type: boolean
+        showOnBrowse:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, key, label, slug, status, sortOrder, showOnHome, showOnBrowse, createdAt, updatedAt]
+
+    CreateVerticalBody:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        slug:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, COMING_SOON, HIDDEN]
+        sortOrder:
+          type: integer
+        showOnHome:
+          type: boolean
+        showOnBrowse:
+          type: boolean
+      required: [key, label, slug]
+
+    UpdateVerticalBody:
+      type: object
+      properties:
+        label:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE, COMING_SOON, HIDDEN]
+        sortOrder:
+          type: integer
+        showOnHome:
+          type: boolean
+        showOnBrowse:
+          type: boolean
+
+    AdminCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        vertical:
+          type: string
+        icon:
+          type: string
+        isActive:
+          type: boolean
+        sortOrder:
+          type: integer
+        listingCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, slug, vertical, icon, isActive, sortOrder, createdAt]
+
+    CreateAdminCategoryBody:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        vertical:
+          type: string
+        icon:
+          type: string
+        isActive:
+          type: boolean
+        sortOrder:
+          type: integer
+      required: [name, slug, vertical, icon]
+
+    UpdateAdminCategoryBody:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        vertical:
+          type: string
+        icon:
+          type: string
+        isActive:
+          type: boolean
+        sortOrder:
+          type: integer
+
+    Location:
+      type: object
+      properties:
+        id:
+          type: integer
+        province:
+          type: string
+        city:
+          type: string
+        suburb:
+          type: string
+          nullable: true
+        isActive:
+          type: boolean
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, province, city, isActive, sortOrder, createdAt, updatedAt]
+
+    CreateLocationBody:
+      type: object
+      properties:
+        province:
+          type: string
+        city:
+          type: string
+        suburb:
+          type: string
+          nullable: true
+        isActive:
+          type: boolean
+        sortOrder:
+          type: integer
+      required: [province, city]
+
+    UpdateLocationBody:
+      type: object
+      properties:
+        province:
+          type: string
+        city:
+          type: string
+        suburb:
+          type: string
+          nullable: true
+        isActive:
+          type: boolean
+        sortOrder:
+          type: integer
+
+    StatsSummary:
+      type: object
+      properties:
+        totalListings:
+          type: integer
+        activeListings:
+          type: integer
+        pendingListings:
+          type: integer
+        totalUsers:
+          type: integer
+        totalEnquiries:
+          type: integer
+        totalReviews:
+          type: integer
+        listingsByVertical:
+          type: array
+          items:
+            type: object
+            properties:
+              vertical:
+                type: string
+              count:
+                type: integer
+            required: [vertical, count]
+      required: [totalListings, activeListings, pendingListings, totalUsers, totalEnquiries, totalReviews, listingsByVertical]
+
+    CategoryMismatchError:
+      type: object
+      properties:
+        error:
+          type: string
+        predictedVertical:
+          type: string
+        confidence:
+          type: string
+          enum: [high, medium, low]
+        matchedKeywords:
+          type: array
+          items:
+            type: string
+        suggestionMessage:
+          type: string
+      required: [error, predictedVertical, confidence, matchedKeywords, suggestionMessage]
+
+    ResolveCategoryReviewBody:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [keep, move, reject]
+      required: [action]
+
+    CategoryStat:
+      type: object
+      properties:
+        categoryId:
+          type: integer
+        categoryName:
+          type: string
+        categoryIcon:
+          type: string
+        vertical:
+          type: string
+        listingCount:
+          type: integer
+      required: [categoryId, categoryName, categoryIcon, vertical, listingCount]

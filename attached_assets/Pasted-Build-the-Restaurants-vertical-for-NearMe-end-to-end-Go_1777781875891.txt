@@ -1,0 +1,201 @@
+Build the Restaurants vertical for NearMe end to end.
+
+Goal:
+NearMe Restaurants helps people discover nearby restaurants, takeaways, kota spots, coffee shops, food vendors, and local food specials across South Africa.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+Add vertical:
+RESTAURANTS
+Label: Restaurants
+Status: Active
+
+Restaurants should sit alongside:
+Services, Shops & Deals, Restaurants, Property, Personal, Jobs, Events
+
+1. Restaurant Browse Experience
+
+Create a restaurant-specific browse layout when Restaurants is selected.
+
+Route options:
+- /restaurants
+- /browse?vertical=RESTAURANTS
+
+Restaurant page should include:
+- Search input: “Search restaurants, food, cuisines...”
+- Location input: “City or suburb”
+- Category/cuisine filters
+- Open now filter placeholder
+- Delivery/takeaway/dine-in filters
+- Rating filter
+- Price range filter
+
+2. Restaurant Categories
+
+Add categories:
+- Kota & Local Food
+- Fast Food
+- Takeaways
+- Coffee Shops
+- Family Restaurants
+- Fine Dining
+- Braai & Grill
+- Chicken
+- Pizza
+- Burgers
+- Seafood
+- African Cuisine
+- Indian Food
+- Asian Food
+- Bakeries
+- Food Trucks
+- Shisanyama
+- Vegan & Healthy
+- Dessert & Ice Cream
+
+3. Restaurant Listing Cards
+
+Restaurant cards should be different from service cards.
+
+Each card should show:
+- Image placeholder
+- Restaurant name
+- Cuisine/category
+- Suburb + city
+- Rating and review count
+- Price level: R, RR, RRR
+- Open/closed placeholder
+- Tags: Dine-in, Takeaway, Delivery
+- WhatsApp/contact button
+- View menu button placeholder
+- Verified/promoted badge if relevant
+
+4. Restaurant Detail Page
+
+Update listing detail page so restaurant listings show restaurant-specific fields:
+- Restaurant name
+- Cuisine
+- Location
+- Opening hours
+- Menu link placeholder
+- Delivery options
+- Dine-in/takeaway/delivery badges
+- Price level
+- Photos placeholder
+- Contact/WhatsApp button
+- Reviews placeholder
+- Report listing button
+
+5. Restaurant Details Model
+
+Use existing RestaurantDetails model if already present, or add it:
+
+RestaurantDetails
+- id
+- listingId
+- cuisine
+- openingHours
+- menuUrl
+- bookingUrl
+- deliveryOptions
+- priceLevel
+- dineInAvailable
+- takeawayAvailable
+- deliveryAvailable
+
+6. Create Listing Form
+
+When vertical is Restaurants, show restaurant-specific fields:
+- Restaurant name
+- Cuisine/category
+- Description
+- Province
+- City
+- Suburb
+- WhatsApp number
+- Opening hours
+- Menu URL optional
+- Booking URL optional
+- Price level: R, RR, RRR
+- Dine-in available toggle
+- Takeaway available toggle
+- Delivery available toggle
+- Image placeholder
+
+7. Homepage
+
+Add Restaurants as an active vertical tab.
+
+When Restaurants is selected on the homepage:
+- Show restaurant-specific copy:
+  “Find food spots near you”
+  “Discover restaurants, takeaways, kota spots, coffee shops, and local food deals nearby.”
+- Show quick chips:
+  Kota, Takeaways, Coffee, Pizza, Burgers, Shisanyama
+- Add section:
+  “Food spots near you”
+- Show 6 restaurant cards
+
+Keep Services as the default homepage vertical.
+
+8. Seed South African Restaurant Listings
+
+Add realistic demo restaurant listings:
+- Kota spot in Soweto
+- Shisanyama in Tembisa
+- Coffee shop in Sandton
+- Family restaurant in Midrand
+- Pizza takeaway in Pretoria
+- Burger spot in Johannesburg CBD
+- Indian takeaway in Durban
+- Seafood restaurant in Cape Town
+- Bakery in Polokwane
+- Food truck in Braamfontein
+- Chicken takeaway in Umlazi
+- African cuisine restaurant in Gqeberha
+- Vegan cafe in Rosebank
+- Braai & grill in Bloemfontein
+- Dessert shop in Centurion
+
+Use realistic:
+- ZAR-friendly price levels
+- WhatsApp numbers
+- Ratings and review counts
+- Mix of verified and promoted restaurants
+- South African suburbs and cities
+
+9. Admin
+
+Restaurants should appear in:
+- Admin listings
+- Admin categories
+- Admin settings if vertical settings exist
+- Pending approval flow
+- Category counts
+
+10. Provider Dashboard
+
+Restaurant owners should be able to:
+- Create restaurant listings
+- View restaurant listing status
+- See views/clicks if analytics exists
+- Edit restaurant listings if editing is already supported
+
+11. Mobile
+
+Make Restaurants mobile-first:
+- Search stacked on mobile
+- Cuisine chips horizontally scrollable
+- Restaurant cards clean and image-first
+- No layout overflow
+
+12. QA
+
+After building, test:
+- /restaurants loads
+- Restaurants vertical appears in nav/home/browse
+- Restaurant filters work
+- Restaurant detail page works
+- Restaurant listing creation works
+- Admin can see restaurant listings
+- TypeScript has 0 errors

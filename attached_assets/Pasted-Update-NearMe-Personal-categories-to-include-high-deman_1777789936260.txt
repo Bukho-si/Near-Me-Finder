@@ -1,0 +1,62 @@
+Update NearMe Personal categories to include high-demand dating discovery categories while keeping the section safe and non-explicit.
+
+Goal:
+NearMe Personal should include classic personals-style discovery options like “Women looking for Men”, but the product must remain safe, moderated, 18+, and focused on social connection.
+
+Do not use adult/explicit wording. Do not mention escorting, hookups, casual encounters, payments, deposits, or dispute resolution.
+
+Add these Personal categories:
+- Women looking for Men
+- Men looking for Women
+- Women looking for Women
+- Men looking for Men
+- Friendship & Activity Partners
+- Dating
+- Events & Plus-Ones
+- Food, Coffee & Drinks
+- Concerts & Nightlife
+- Gym & Sport Partners
+- Travel Buddies
+- New in Town
+
+Remove or merge duplicate/low-demand categories if needed:
+- Merge Activity Partners into Friendship & Activity Partners
+- Keep Community Meetups and Hobby Groups only if they fit cleanly
+
+Personal create form:
+- Category dropdown should show “Women looking for Men” and the other classic categories.
+- Keep “What are you looking for?” field:
+  Friend, Group, Plus-one, Activity partner, Date, Travel buddy, Study partner
+- Keep 18+ confirmation required.
+- Keep 48-hour expiry message.
+- Keep safety preference field.
+
+Personal browse:
+- Show category chips for:
+  Women looking for Men
+  Men looking for Women
+  Dating
+  Friendship & Activity Partners
+  Events & Plus-Ones
+  Food, Coffee & Drinks
+- Keep the safety-first banner.
+- Keep 18+ badge on every card.
+- Keep expiry countdown on every card.
+
+Seed safe demo listings:
+- “Woman looking for a coffee date in Sandton”
+- “Man looking for a movie partner in Johannesburg”
+- “Woman looking for women friends in Cape Town”
+- “Man looking for men activity partner in Pretoria”
+- “Looking for a plus-one for comedy night in Rosebank”
+- “Friendship and coffee in Durban”
+- “Gym partner in Midrand”
+- “New in town in Gqeberha”
+
+Important:
+- Keep descriptions clean and social.
+- No explicit/adult language.
+- Personal posts remain valid for 48 hours only.
+- Normal user Personal posts must start as PENDING.
+- Admin can approve/reject.
+- TypeScript must have 0 errors.

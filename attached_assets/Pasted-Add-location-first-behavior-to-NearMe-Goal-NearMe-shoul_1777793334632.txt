@@ -1,0 +1,145 @@
+Add location-first behavior to NearMe.
+
+Goal:
+NearMe should always prefer the nearest relevant listings unless the user chooses another sort option.
+
+Do not mention escrow, payments, deposits, or dispute resolution.
+
+1. Browser location permission
+
+On first visit, ask the user for location permission using the browser Geolocation API.
+
+Do not block the app if they decline.
+
+Use clear copy:
+“Use your location to show nearby listings first.”
+
+Buttons:
+- Use my location
+- Not now
+
+If accepted:
+- Store latitude and longitude in app state/localStorage
+- Use it to sort listings by distance
+- Show current location status in the UI:
+  “Showing nearest listings first”
+
+If declined:
+- Store declined state so the prompt does not appear repeatedly
+- Let user search by city/suburb manually
+
+2. Location UI
+
+Add a location control near the search bar:
+- If location allowed: “Near me”
+- If location not set: “Set location”
+- If manual location used: show the city/suburb
+
+Allow user to:
+- Use current location
+- Enter city/suburb manually
+- Clear location
+
+3. Database/API
+
+Listings already have province, city, suburb and optional latitude/longitude.
+
+Add/ensure:
+- latitude nullable
+- longitude nullable
+
+For seed/demo data:
+- Add approximate lat/lng for major demo cities/suburbs where possible:
+  Johannesburg, Soweto, Sandton, Pretoria, Tembisa, Midrand, Cape Town, Durban, Gqeberha, Bloemfontein, Polokwane, Randburg, Centurion, Umlazi, Braamfontein, Rosebank
+
+4. Distance sorting
+
+API should accept:
+- lat
+- lng
+- radiusKm optional
+- sort
+
+Default behavior:
+- If lat/lng provided and no explicit sort selected, sort by nearest distance first.
+- If sort is selected, respect it:
+  - newest
+  - highest_rated
+  - lowest_price
+  - expiring_soon
+  - nearest
+
+Add distanceKm to listing responses when lat/lng is provided.
+
+Use simple Haversine distance calculation in SQL if possible, or in API layer if easier.
+
+5. Public browse behavior
+
+Apply nearest-first behavior to:
+- Home sections
+- /browse
+- /shops
+- /restaurants
+- /property
+- /personal
+- /jobs
+- /events
+- /activities if built
+
+When there is no lat/lng:
+- Use city/suburb filtering if typed
+- Otherwise show recommended/newest listings
+
+6. Cards
+
+If distanceKm is available, show:
+- “2.3 km away”
+- “15 km away”
+
+Do this on:
+- Service cards
+- Shops & Deals cards
+- Restaurant cards
+- Property cards
+- Personal cards
+- Job cards
+- Event cards
+- Activity cards if built
+
+7. Filters
+
+Add sort dropdown:
+- Nearest
+- Recommended
+- Newest
+- Highest rated
+- Lowest price where relevant
+- Expiring soon where relevant
+
+Default:
+- Nearest if location is available
+- Recommended/newest if location is unavailable
+
+8. Privacy
+
+Do not expose exact user coordinates publicly.
+Only use location for sorting and filtering.
+Keep coordinates in localStorage/client state only unless needed for a logged-in preference later.
+
+9. Fallback
+
+If browser geolocation fails:
+- Show message: “We couldn’t get your location. You can enter a city or suburb instead.”
+- Do not break browsing.
+
+10. QA
+
+Test:
+- Accept location permission
+- Deny location permission
+- Manual city/suburb search
+- Nearest sort
+- Newest sort overriding nearest
+- Cards show distance when location is available
+- App still works without location
+- TypeScript has 0 errors
